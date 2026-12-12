@@ -43,7 +43,7 @@ Chaque effet se règle dans l'Inspector et remet toujours l'objet exactement dan
 3. Colle cette adresse, puis clique sur **Install** :
 
    ```
-   https://github.com/Ameth10/hackaton-package-mln.git#upm
+   https://github.com/Ameth10/hackaton-package-MLN-AH.git#upm
    ```
 
 4. Le package **MLN Feedbacks** apparaît dans la liste : c'est installé.
@@ -138,7 +138,7 @@ Dans la démo : clique sur les cibles. La bleue montre les transforms, la rouge 
 L'adresse d'installation donne toujours la dernière version. Pour une version précise, remplace `#upm` par `#upm/` suivi du numéro de version, par exemple :
 
 ```
-https://github.com/Ameth10/hackaton-package-mln.git#upm/v1.0.0
+https://github.com/Ameth10/hackaton-package-MLN-AH.git#upm/v1.0.0
 ```
 
 Les versions et leurs nouveautés sont listées dans le [CHANGELOG](../CHANGELOG.md).

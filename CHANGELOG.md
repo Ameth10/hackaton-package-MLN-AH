@@ -4,6 +4,12 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-06
+
+### Modifié
+- Scène de démonstration : matériaux du comptoir et couleurs des confettis retouchés.
+- Liens de la documentation et du package vers le dépôt `hackaton-package-MLN-AH`.
+
 ## [1.0.0] - 2026-11-24
 
 ### Ajouté
