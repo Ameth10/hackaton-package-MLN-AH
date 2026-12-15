@@ -38,7 +38,7 @@ Le guide complet (démarrage rapide, réglages, créer son propre feedback) est 
 
 ## Voir la démo
 
-Les démos jouables (`.exe` pour Windows) et les vidéos sont publiées dans la page **[Releases](https://github.com/Ameth10/hackaton-package-MLN-AH/releases)** du dépôt, une par version.
+Les démos seront jouables (`.exe` pour Windows) et les vidéos sont publiées dans la page **[Releases](https://github.com/Ameth10/hackaton-package-MLN-AH/releases)** du dépôt, une par version.
 
 *Pas encore disponible.*
 
