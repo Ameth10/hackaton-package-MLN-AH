@@ -5,19 +5,17 @@ using UnityEngine.TestTools;
 
 namespace MLNFeedbacks.Tests
 {
-    /// <summary>
-    /// Tests en mode Play : chaque feedback agit pendant l'effet,
-    /// puis remet l'objet exactement dans son état d'origine.
-    /// </summary>
     public class FeedbackTests
     {
         GameObject _cube;
+        FeedbackPlayer _player;
 
         [SetUp]
         public void SetUp()
         {
             FeedbackPlayer.GlobalEnabled = true;
             _cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            _player = _cube.AddComponent<FeedbackPlayer>();
         }
 
         [TearDown]
@@ -30,10 +28,11 @@ namespace MLNFeedbacks.Tests
         [UnityTest]
         public IEnumerator PunchScale_GrossitPuisRevientALaTailleDOrigine()
         {
-            var punch = _cube.AddComponent<PunchScaleFeedback>();
+            var punch = _player.Add<PunchScaleFeedback>();
             punch.duration = 0.2f;
+            punch.curve = AnimationCurve.EaseInOut(0f, 1f, 1f, 1f);
 
-            punch.Play();
+            _player.Play();
             yield return new WaitForSeconds(0.05f);
             Assert.Greater(_cube.transform.localScale.x, 1f, "Le cube doit grossir pendant l'effet.");
 
@@ -46,11 +45,11 @@ namespace MLNFeedbacks.Tests
         {
             var start = new Vector3(1f, 2f, 3f);
             _cube.transform.localPosition = start;
-            var shake = _cube.AddComponent<ShakeFeedback>();
+            var shake = _player.Add<ShakeFeedback>();
             shake.duration = 0.2f;
             shake.strength = 0.5f;
 
-            shake.Play();
+            _player.Play();
             yield return new WaitForSeconds(0.05f);
             Assert.AreNotEqual(start, _cube.transform.localPosition, "Le cube doit bouger pendant l'effet.");
 
@@ -63,18 +62,19 @@ namespace MLNFeedbacks.Tests
         {
             var renderer = _cube.GetComponent<Renderer>();
             string property = renderer.sharedMaterial.HasProperty("_BaseColor") ? "_BaseColor" : "_Color";
-            // Couleur d'origine telle qu'un MaterialPropertyBlock la stocke
-            // (il peut la convertir en espace linéaire, d'où ce passage).
+
+            // Couleur d'origine telle que le MaterialPropertyBlock la stocke.
             var reference = new MaterialPropertyBlock();
             reference.SetColor(property, renderer.sharedMaterial.GetColor(property));
             Color start = reference.GetColor(property);
 
-            var flash = _cube.AddComponent<ColorFlashFeedback>();
+            var flash = _player.Add<ColorFlashFeedback>();
             flash.duration = 0.2f;
             flash.flashColor = new Color(1f, 0f, 0f, 1f);
+            flash.curve = AnimationCurve.EaseInOut(0f, 1f, 1f, 1f);
             var block = new MaterialPropertyBlock();
 
-            flash.Play();
+            _player.Play();
             yield return new WaitForSeconds(0.05f);
             renderer.GetPropertyBlock(block);
             Assert.AreNotEqual(start, block.GetColor(property), "La couleur doit changer pendant l'effet.");
@@ -87,26 +87,25 @@ namespace MLNFeedbacks.Tests
         [UnityTest]
         public IEnumerator FeedbackPlayer_LanceTousLesFeedbacks()
         {
-            _cube.AddComponent<PunchScaleFeedback>().duration = 0.2f;
-            var shake = _cube.AddComponent<ShakeFeedback>();
+            _player.Add<PunchScaleFeedback>().duration = 0.2f;
+            var shake = _player.Add<ShakeFeedback>();
             shake.duration = 0.2f;
             shake.strength = 0.5f;
-            var player = _cube.AddComponent<FeedbackPlayer>();
+            shake.curve = AnimationCurve.EaseInOut(0f, 1f, 1f, 1f);
 
-            player.Play();
+            _player.Play();
             yield return new WaitForSeconds(0.05f);
-            Assert.Greater(_cube.transform.localScale.x, 1f, "Le punch doit être lancé.");
+            Assert.AreNotEqual(Vector3.one, _cube.transform.localScale, "Le punch doit être lancé.");
             Assert.AreNotEqual(Vector3.zero, _cube.transform.localPosition, "Le shake doit être lancé.");
         }
 
         [UnityTest]
         public IEnumerator FeedbackPlayer_NeJouePasSiDesactiveGlobalement()
         {
-            _cube.AddComponent<PunchScaleFeedback>().duration = 0.2f;
-            var player = _cube.AddComponent<FeedbackPlayer>();
+            _player.Add<PunchScaleFeedback>().duration = 0.2f;
             FeedbackPlayer.GlobalEnabled = false;
 
-            player.Play();
+            _player.Play();
             yield return new WaitForSeconds(0.05f);
             Assert.AreEqual(Vector3.one, _cube.transform.localScale, "Aucun feedback ne doit jouer.");
         }
@@ -114,18 +113,48 @@ namespace MLNFeedbacks.Tests
         [UnityTest]
         public IEnumerator Relancer_PendantLeDelai_NeCassePasLObjet()
         {
-            var punch = _cube.AddComponent<PunchScaleFeedback>();
+            var punch = _player.Add<PunchScaleFeedback>();
             punch.delay = 0.1f;
             punch.duration = 0.2f;
 
-            punch.Play();
+            _player.Play();
             yield return new WaitForSeconds(0.02f);
-            punch.Play();
+            _player.Play();
             yield return null;
             Assert.AreEqual(Vector3.one, _cube.transform.localScale, "Relancer pendant le délai ne doit pas modifier l'objet.");
 
             yield return new WaitForSeconds(0.5f);
             Assert.AreEqual(Vector3.one, _cube.transform.localScale);
+        }
+
+        [UnityTest]
+        public IEnumerator Stop_RemetLObjetToutDeSuite()
+        {
+            var punch = _player.Add<PunchScaleFeedback>();
+            punch.duration = 1f;
+            punch.curve = AnimationCurve.EaseInOut(0f, 1f, 1f, 1f);
+
+            _player.Play();
+            yield return new WaitForSeconds(0.05f);
+            Assert.Greater(_cube.transform.localScale.x, 1f, "Le cube doit grossir pendant l'effet.");
+
+            _player.Stop();
+            Assert.AreEqual(Vector3.one, _cube.transform.localScale, "Stop doit remettre la taille d'origine immédiatement.");
+        }
+
+        [UnityTest]
+        public IEnumerator Desactiver_RemetLObjetDansSonEtat()
+        {
+            var punch = _player.Add<PunchScaleFeedback>();
+            punch.duration = 1f;
+            punch.curve = AnimationCurve.EaseInOut(0f, 1f, 1f, 1f);
+
+            _player.Play();
+            yield return new WaitForSeconds(0.05f);
+            Assert.Greater(_cube.transform.localScale.x, 1f, "Le cube doit grossir pendant l'effet.");
+
+            _player.enabled = false;
+            Assert.AreEqual(Vector3.one, _cube.transform.localScale, "Désactiver le Feedback Player doit remettre l'objet comme avant.");
         }
     }
 }

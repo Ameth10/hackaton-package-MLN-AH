@@ -1,6 +1,6 @@
-# MLN Feedbacks
+# MLN-AH Feedbacks
 
-MLN Feedbacks ajoute facilement des effets de « feedback » à un jeu Unity : un objet qui grossit quand on le touche, qui tremble, qui clignote quand il prend un coup, une explosion de particules avec son bruitage…
+MLN-AH Feedbacks ajoute facilement des effets de « feedback » à un jeu Unity : un objet qui grossit quand on le touche, qui tremble, qui clignote quand il prend un coup, une explosion de particules avec son bruitage…
 
 ## Sommaire
 
@@ -19,7 +19,7 @@ MLN Feedbacks ajoute facilement des effets de « feedback » à un jeu Unity : u
 
 Un **feedback**, c'est la réaction visuelle ou sonore d'un jeu quand il se passe quelque chose : un coup reçu, un objet ramassé, un bouton cliqué.
 
-MLN Feedbacks propose trois familles d'effets :
+MLN-AH Feedbacks propose trois familles d'effets :
 
 | Famille | Feedbacks |
 |---|---|
@@ -27,7 +27,7 @@ MLN Feedbacks propose trois familles d'effets :
 | **Animation de matériaux** | Color Flash (flash de couleur puis retour) |
 | **VFX et son** | VFX + Sound (particules et son ensemble) |
 
-Chaque effet se règle dans l'Inspector et remet toujours l'objet exactement dans son état d'origine à la fin.
+Tout passe par **un seul composant**, le **Feedback Player** : on y coche les effets voulus, on les règle, et ils se lancent au clic sur l'objet (ou par code). Chaque effet remet toujours l'objet exactement dans son état d'origine à la fin.
 
 ## Compatibilité
 
@@ -46,21 +46,23 @@ Chaque effet se règle dans l'Inspector et remet toujours l'objet exactement dan
    https://github.com/Ameth10/hackaton-package-MLN-AH.git#upm
    ```
 
-4. Le package **MLN Feedbacks** apparaît dans la liste : c'est installé.
+4. Le package **MLN-AH Feedbacks** apparaît dans la liste : c'est installé.
 
 ## Démarrage rapide
 
-En 3 étapes, sans écrire plus d'une ligne de code :
+En 3 étapes, avec un seul composant et sans code :
 
-1. Sélectionne l'objet à animer, puis **Add Component > MLN Feedbacks > Feedback Player**.
-2. Sur le même objet, ajoute un ou plusieurs feedbacks : **Add Component > MLN Feedbacks > Punch Scale** (ou Shake, Color Flash, VFX + Sound).
-3. Déclenche-les depuis ton script :
+1. Sélectionne l'objet à animer, puis **Add Component > MLN-AH Feedbacks > Feedback Player**.
+2. Dans son Inspector, **coche les feedbacks voulus** : Punch Scale, Shake, Color Flash, VFX + Sound. Leurs réglages s'affichent juste en dessous. Décocher en retire un.
+3. Lance le mode Play et **clique sur l'objet** : c'est tout. Pour les lancer aussi depuis ton script :
 
    ```csharp
    GetComponent<MLNFeedbacks.FeedbackPlayer>().Play();
    ```
 
-**Pour essayer sans code :** passe en mode Play, sélectionne l'objet et clique sur **Tester** dans l'Inspector du Feedback Player.
+Pour le clic, l'objet a besoin d'un **Collider** (les cubes, sphères… de Unity en ont déjà un).
+
+**Pour essayer sans rien régler :** passe en mode Play, sélectionne l'objet et clique sur **Tester** dans l'Inspector du Feedback Player.
 
 ## Référence des feedbacks
 
@@ -77,8 +79,8 @@ En 3 étapes, sans écrire plus d'une ligne de code :
 
 | Réglage | Rôle |
 |---|---|
-| Include Children | Lancer aussi les feedbacks des objets enfants |
-| On Play | Événement appelé à chaque lancement (pour brancher autre chose dans l'Inspector) |
+| Feedbacks | Une case par type de feedback ; les réglages de chaque feedback coché s'affichent en dessous |
+| Événement On Play | Appelé à chaque lancement (pour brancher autre chose dans l'Inspector) |
 
 ### Les feedbacks
 
@@ -86,7 +88,7 @@ En 3 étapes, sans écrire plus d'une ligne de code :
 |---|---|---|
 | **Punch Scale** | L'objet grossit puis revient à sa taille | Strength : agrandissement maximal (0.3 = +30 %) |
 | **Shake** | L'objet tremble autour de sa position | Strength : distance maximale du tremblement |
-| **Color Flash** | La couleur passe vers une couleur de flash puis revient | Flash Color ; Color Property (`_BaseColor` en URP, `_Color` en Built-in, détectée automatiquement) |
+| **Color Flash** | La couleur passe vers une couleur de flash puis revient | Flash Color (la couleur du matériau, `_BaseColor` ou `_Color`, est trouvée automatiquement) |
 | **VFX + Sound** | Fait apparaître des particules et joue un son | Vfx Prefab, Vfx Offset ; Sound, Volume, Pitch Variation |
 
 ## Utilisation par code
@@ -99,26 +101,29 @@ player.Play();   // lance tous les feedbacks de l'objet
 player.Stop();   // les arrête et remet l'objet comme avant
 
 FeedbackPlayer.GlobalEnabled = false;   // coupe tous les feedbacks du jeu (option « effets »)
-```
 
-Chaque feedback peut aussi être lancé seul : `GetComponent<PunchScaleFeedback>().Play();`
+player.Get<PunchScaleFeedback>().strength = 0.5f;   // régler un feedback par code
+player.Add<ShakeFeedback>().duration = 0.2f;        // en ajouter un par code
+```
 
 ## Créer son propre feedback
 
-Hérite de la classe `Feedback` et écris deux méthodes. Le délai, la durée, l'intensité et la courbe sont gérés pour toi, et le `FeedbackPlayer` lancera ton feedback automatiquement.
+Hérite de la classe `Feedback`, ajoute `[Serializable]`, et écris deux méthodes. Le délai, la durée, l'intensité et la courbe sont gérés pour toi. Ton feedback apparaît automatiquement dans les cases à cocher du Feedback Player, qui le lancera avec les autres. `[FeedbackName]` est optionnel : il donne son nom et sa famille dans la liste.
 
 ```csharp
+using System;
 using MLNFeedbacks;
 using UnityEngine;
 
+[Serializable, FeedbackName("Spin", "Transforms")]
 public class SpinFeedback : Feedback
 {
     public float angle = 45f;
     Quaternion _start;
 
-    protected override void OnStart() => _start = transform.localRotation;                                // mémoriser l'état de départ
+    protected override void OnStart() => _start = transform.localRotation;                             // mémoriser l'état de départ
     protected override void Animate(float value) => transform.localRotation = _start * Quaternion.Euler(0f, angle * value, 0f);
-    protected override void ResetState() => transform.localRotation = _start;                             // remettre comme avant
+    protected override void ResetState() => transform.localRotation = _start;                          // remettre comme avant
 }
 ```
 
@@ -126,19 +131,19 @@ public class SpinFeedback : Feedback
 
 La scène de démonstration n'est pas installée avec le package, pour ne pas encombrer ton projet. Pour l'ajouter :
 
-1. Dans le Package Manager, sélectionne **MLN Feedbacks**.
+1. Dans le Package Manager, sélectionne **MLN-AH Feedbacks**.
 2. Ouvre l'onglet **Samples**.
 3. Clique sur **Import** à côté de **Demo (stand de tir)**.
-4. Ouvre la scène `Assets/Samples/MLN Feedbacks/<version>/Demo (stand de tir)/Scene/Demo.unity` et lance le mode Play.
+4. Ouvre la scène `Assets/Samples/MLN-AH Feedbacks/<version>/Demo (stand de tir)/Scene/Demo.unity` et lance le mode Play.
 
-Dans la démo : clique sur les cibles. La bleue montre les transforms, la rouge le matériau, la verte les VFX et le son. La touche **F** active ou désactive tous les feedbacks, pour comparer.
+Dans la démo : clique sur les cibles. La bleue montre les transforms, la rouge le matériau, la verte les VFX et le son. Chaque cible n'a qu'un seul composant, un Feedback Player.
 
 ## Changer de version
 
 L'adresse d'installation donne toujours la dernière version. Pour une version précise, remplace `#upm` par `#upm/` suivi du numéro de version, par exemple :
 
 ```
-https://github.com/Ameth10/hackaton-package-MLN-AH.git#upm/v1.0.0
+https://github.com/Ameth10/hackaton-package-MLN-AH.git#upm/v2.0.0
 ```
 
 Les versions et leurs nouveautés sont listées dans le [CHANGELOG](../CHANGELOG.md).

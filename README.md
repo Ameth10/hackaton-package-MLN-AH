@@ -1,4 +1,4 @@
-# MLN Feedbacks
+# MLN-AH Feedbacks
 
 Package Unity de feedbacks : highlight de transforms, animation de matériaux, combinaison VFX et son.
 
@@ -16,17 +16,17 @@ Compatible Unity 6 (6000.0) et versions suivantes, sans dépendance.
 
 ## Démarrage rapide
 
-1. Sur ton objet : **Add Component > MLN Feedbacks > Feedback Player**.
-2. Ajoute un ou plusieurs feedbacks : **Add Component > MLN Feedbacks > Punch Scale** (ou Shake, Color Flash, VFX + Sound).
-3. Dans ton script : `GetComponent<MLNFeedbacks.FeedbackPlayer>().Play();`
+1. Sur ton objet : **Add Component > MLN-AH Feedbacks > Feedback Player**.
+2. Dans son Inspector, **coche les feedbacks voulus** (Punch Scale, Shake, Color Flash, VFX + Sound) et règle-les juste en dessous.
+3. En mode Play, **clique sur l'objet**, ou lance-les par code : `GetComponent<MLNFeedbacks.FeedbackPlayer>().Play();`
 
 ## Contenu du package
 
 | Élément | Rôle |
 |---|---|
 | `package.json` | Nom, version, description et sample du package |
-| `Runtime/` | Code des feedbacks, utilisable en jeu (`Feedback`, `FeedbackPlayer` et les 4 feedbacks) |
-| `Editor/` | Inspector du Feedback Player (boutons « Tester » et « Arrêter ») |
+| `Runtime/` | Code des feedbacks : le composant `FeedbackPlayer`, la base `Feedback` et les 4 feedbacks |
+| `Editor/` | Inspector du Feedback Player : cases à cocher, boutons « Tester » et « Arrêter » |
 | `Tests/` | Tests automatiques en mode Play |
 | `Samples~/` | Scène de démonstration « stand de tir », importable depuis le Package Manager |
 | `Documentation~/` | Documentation utilisateur |

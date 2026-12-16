@@ -1,18 +1,16 @@
+using System;
 using UnityEngine;
 
 namespace MLNFeedbacks
 {
-    /// <summary>
-    /// Combinaison VFX et son : fait apparaître des particules et joue un son en même temps.
-    /// </summary>
-    [AddComponentMenu("MLN Feedbacks/VFX + Sound")]
+    [Serializable, FeedbackName("VFX + Sound", "VFX et son")]
     public class VfxSoundFeedback : Feedback
     {
         [Header("VFX")]
-        [Tooltip("Prefab de particules à faire apparaître sur l'objet (optionnel).")]
+        [Tooltip("Prefab de particules (optionnel).")]
         public ParticleSystem vfxPrefab;
 
-        [Tooltip("Décalage de l'apparition des particules par rapport à l'objet.")]
+        [Tooltip("Décalage des particules par rapport à l'objet.")]
         public Vector3 vfxOffset = Vector3.zero;
 
         [Header("Son")]
@@ -21,39 +19,33 @@ namespace MLNFeedbacks
 
         [Range(0f, 1f)] public float volume = 1f;
 
-        [Tooltip("Variation aléatoire de la hauteur du son, pour qu'il ne soit pas toujours identique.")]
+        [Tooltip("Variation aléatoire de la hauteur du son.")]
         [Range(0f, 0.5f)] public float pitchVariation = 0.1f;
 
-        AudioSource _audioSource;
+        [NonSerialized] AudioSource _audioSource;
 
         protected override void OnStart()
         {
             if (vfxPrefab != null)
             {
-                ParticleSystem vfx = Instantiate(vfxPrefab, transform.position + vfxOffset, Quaternion.identity);
+                ParticleSystem vfx = UnityEngine.Object.Instantiate(vfxPrefab, transform.position + vfxOffset, Quaternion.identity);
                 vfx.Play();
-                ParticleSystem.MainModule main = vfx.main;
-                Destroy(vfx.gameObject, main.duration + main.startLifetime.constantMax);
+                UnityEngine.Object.Destroy(vfx.gameObject, vfx.main.duration + vfx.main.startLifetime.constantMax);
             }
 
             if (sound != null)
             {
-                if (_audioSource == null)
+                if (_audioSource == null && !transform.TryGetComponent(out _audioSource))
                 {
-                    _audioSource = GetComponent<AudioSource>();
-                    if (_audioSource == null)
-                    {
-                        _audioSource = gameObject.AddComponent<AudioSource>();
-                        _audioSource.playOnAwake = false;
-                    }
+                    _audioSource = transform.gameObject.AddComponent<AudioSource>();
+                    _audioSource.playOnAwake = false;
                 }
 
-                _audioSource.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
+                _audioSource.pitch = 1f + UnityEngine.Random.Range(-pitchVariation, pitchVariation);
                 _audioSource.PlayOneShot(sound, volume);
             }
         }
 
-        // Les particules et le son se jouent tout seuls : rien à animer ni à remettre en état.
         protected override void Animate(float value) { }
 
         protected override void ResetState() { }
