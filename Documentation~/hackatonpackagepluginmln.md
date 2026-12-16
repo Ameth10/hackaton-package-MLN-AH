@@ -52,15 +52,13 @@ Tout passe par **un seul composant**, le **Feedback Player** : on y coche les ef
 
 En 3 étapes, avec un seul composant et sans code :
 
-1. Sélectionne l'objet à animer, puis **Add Component > MLN-AH Feedbacks > Feedback Player**.
+1. Sélectionne l'objet à animer. Il doit avoir un **Collider** pour le clic (les cubes, sphères… de Unity en ont déjà un). Puis **Add Component > MLN-AH Feedbacks > Feedback Player**.
 2. Dans son Inspector, **coche les feedbacks voulus** : Punch Scale, Shake, Color Flash, VFX + Sound. Leurs réglages s'affichent juste en dessous. Décocher en retire un.
 3. Lance le mode Play et **clique sur l'objet** : c'est tout. Pour les lancer aussi depuis ton script :
 
    ```csharp
    GetComponent<MLNFeedbacks.FeedbackPlayer>().Play();
    ```
-
-Pour le clic, l'objet a besoin d'un **Collider** (les cubes, sphères… de Unity en ont déjà un).
 
 **Pour essayer sans rien régler :** passe en mode Play, sélectionne l'objet et clique sur **Tester** dans l'Inspector du Feedback Player.
 
