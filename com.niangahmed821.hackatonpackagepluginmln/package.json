@@ -1,9 +1,9 @@
 {
 	"name": "com.niangahmed821.hackatonpackagepluginmln",
-	"displayName": "MLN Feedbacks",
-	"version": "1.0.1",
+	"displayName": "MLN-AH Feedbacks",
+	"version": "2.0.0",
 	"unity": "6000.0",
-	"description": "Package de feedbacks pour Unity :\n▪ Highlight de transforms (punch scale, shake)\n▪ Animation de matériaux (flash de couleur)\n▪ Combinaison VFX et son\n\nLes effets se règlent dans l'Inspector et se déclenchent en une ligne de code : GetComponent<FeedbackPlayer>().Play();",
+	"description": "Package de feedbacks pour Unity :\n▪ Highlight de transforms (punch scale, shake)\n▪ Animation de matériaux (flash de couleur)\n▪ Combinaison VFX et son\n\nUn seul composant à glisser, le Feedback Player : on coche les effets voulus, on les règle dans l'Inspector, et ils se lancent au clic sur l'objet, ou en une ligne de code : GetComponent<FeedbackPlayer>().Play();",
 	"keywords": [
 		"feedback",
 		"juice",
@@ -22,7 +22,7 @@
 	"samples": [
 		{
 			"displayName": "Demo (stand de tir)",
-			"description": "Trois cibles à cliquer, une par famille de feedbacks. Touche F : activer ou désactiver les feedbacks. Nécessite l'URP.",
+			"description": "Des cibles à cliquer, une par famille de feedbacks. Nécessite l'URP.",
 			"path": "Samples~/Demo"
 		}
 	]

@@ -1,8 +1,8 @@
-# MLN Feedbacks
+# MLN-AH Feedbacks
 
 **Un package Unity pour ajouter facilement des effets de « feedback » à un jeu** : un objet qui grossit quand on le touche, qui tremble, qui clignote quand il prend un coup, une explosion de particules avec son bruitage…
 
-> **Version 1.0.1.** Quatre feedbacks prêts à l'emploi, une scène de démonstration et une documentation complète.
+> **Version 2.0.0.** Un seul composant : on coche les effets voulus, et ils jouent au clic. Une scène de démonstration et une documentation complète.
 
 ![La scène de démonstration « stand de tir » : trois cibles bleue, rouge et verte sur des socles, devant un mur rayé](Docs/images/apercu-demo.png)
 
@@ -20,7 +20,7 @@
 
 Un **feedback**, c'est la réaction visuelle ou sonore d'un jeu quand il se passe quelque chose : un coup reçu, un objet ramassé, un bouton cliqué. C'est ce qui rend un jeu agréable à jouer.
 
-MLN Feedbacks propose trois familles d'effets :
+MLN-AH Feedbacks propose trois familles d'effets :
 
 | Famille | Feedbacks |
 |---|---|
@@ -28,7 +28,7 @@ MLN Feedbacks propose trois familles d'effets :
 | **Matériaux** | Color Flash (flash de couleur puis retour) |
 | **VFX + son** | VFX + Sound (particules et son déclenchés ensemble) |
 
-Les effets se règlent dans l'Inspector de Unity et se déclenchent en une ligne de code :
+On glisse un seul composant, le **Feedback Player**, sur l'objet : on **coche** les effets voulus dans l'Inspector, on les règle juste en dessous, et ils se lancent **au clic** sur l'objet. Ou on les lance en une ligne de code :
 
 ```csharp
 GetComponent<MLNFeedbacks.FeedbackPlayer>().Play();
@@ -54,11 +54,11 @@ Les démos seront jouables (`.exe` pour Windows) et les vidéos sont publiées d
    https://github.com/Ameth10/hackaton-package-MLN-AH.git#upm
    ```
 
-4. Le package **MLN Feedbacks** apparaît dans la liste : c'est installé.
+4. Le package **MLN-AH Feedbacks** apparaît dans la liste : c'est installé.
 
 `#upm` désigne la branche **upm** du dépôt, qui contient uniquement le package. Autre adresse possible, qui donne le même résultat : `https://github.com/Ameth10/hackaton-package-MLN-AH.git?path=/com.niangahmed821.hackatonpackagepluginmln`
 
-**Scène de démonstration (optionnelle) :** dans le Package Manager, sélectionne **MLN Feedbacks**, ouvre l'onglet **Samples** et clique sur **Import** à côté de **Demo (stand de tir)**. Ouvre ensuite la scène `Demo` et lance le mode Play : clique sur les cibles, et appuie sur **F** pour activer ou désactiver les feedbacks.
+**Scène de démonstration (optionnelle) :** dans le Package Manager, sélectionne **MLN-AH Feedbacks**, ouvre l'onglet **Samples** et clique sur **Import** à côté de **Demo (stand de tir)**. Ouvre ensuite la scène `Demo` et lance le mode Play : clique sur les cibles.
 
 ## Changer de version
 
@@ -74,6 +74,7 @@ https://github.com/Ameth10/hackaton-package-MLN-AH.git#upm/v1.0.0
 
 | Version | Fin de l'adresse | Nouveautés |
 |---|---|---|
+| 2.0.0 | `#upm/v2.0.0` | Un seul composant : effets à cocher, lancés au clic |
 | 1.0.1 | `#upm/v1.0.1` | Démo retouchée, liens vers ce dépôt |
 | 1.0.0 | `#upm/v1.0.0` | Les 4 feedbacks, l'Inspector « Tester », la démo stand de tir, les tests |
 
@@ -134,11 +135,11 @@ Le projet utilise le package en local : toute modification du package est visibl
 1. Change `"version"` dans `com.niangahmed821.hackatonpackagepluginmln/package.json`.
 2. Ajoute une entrée dans le `CHANGELOG.md` du package.
 3. Ajoute une ligne au tableau « Changer de version » de cette page.
-4. Fais le commit, puis le tag : `git tag -a v1.1.0 -m "Version 1.1.0"`.
-5. Pousse les deux : `git push origin main v1.1.0`.
-6. C'est tout : GitHub Actions met à jour la branche `upm` et crée le tag `upm/v1.1.0` (onglet **Actions** du dépôt pour vérifier). En cas de souci, relance-le à la main : **Actions > Branche upm > Run workflow**.
+4. Fais le commit, puis le tag : `git tag -a v2.1.0 -m "Version 2.1.0"`.
+5. Pousse les deux : `git push origin main v2.1.0`.
+6. C'est tout : GitHub Actions met à jour la branche `upm` et crée le tag `upm/v2.1.0` (onglet **Actions** du dépôt pour vérifier). En cas de souci, relance-le à la main : **Actions > Branche upm > Run workflow**.
 7. Si besoin, crée une Release sur GitHub et joins-y le `.zip` de la démo.
 
 ## Licence
 
-MLN Feedbacks est sous **licence MIT** : tout le monde peut l'utiliser, le modifier et le partager, y compris dans un projet commercial, à condition de garder la mention de l'auteur. Voir [LICENSE.md](LICENSE.md).
+MLN-AH Feedbacks est sous **licence MIT** : tout le monde peut l'utiliser, le modifier et le partager, y compris dans un projet commercial, à condition de garder la mention de l'auteur. Voir [LICENSE.md](LICENSE.md).

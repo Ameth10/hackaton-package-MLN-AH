@@ -1,6 +1,22 @@
 {
     "name": "Niangahmed821.HackatonPackagePluginMln",
-    "references": [],
+    "rootNamespace": "MLNFeedbacks",
+    "references": [
+        "Unity.InputSystem"
+    ],
     "includePlatforms": [],
-    "excludePlatforms": []
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "1.0.0",
+            "define": "MLN_INPUT_SYSTEM"
+        }
+    ],
+    "noEngineReferences": false
 }

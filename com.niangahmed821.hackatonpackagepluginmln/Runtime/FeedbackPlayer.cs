@@ -1,53 +1,69 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
+#if MLN_INPUT_SYSTEM && ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 namespace MLNFeedbacks
 {
-    /// <summary>
-    /// Lance tous les feedbacks présents sur cet objet, en une ligne :
-    /// <c>GetComponent&lt;FeedbackPlayer&gt;().Play();</c>
-    /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("MLN Feedbacks/Feedback Player")]
+    [AddComponentMenu("MLN-AH Feedbacks/Feedback Player")]
     public class FeedbackPlayer : MonoBehaviour
     {
-        /// <summary>
-        /// Interrupteur général : à faux, plus aucun FeedbackPlayer ne joue.
-        /// Pratique pour une option « effets visuels » dans un menu.
-        /// </summary>
         public static bool GlobalEnabled = true;
 
-        [Tooltip("Lancer aussi les feedbacks posés sur les objets enfants.")]
-        public bool includeChildren = false;
-
-        [Tooltip("Appelé à chaque fois que les feedbacks sont lancés.")]
+        [SerializeReference] public List<Feedback> feedbacks = new List<Feedback>();
         public UnityEvent onPlay = new UnityEvent();
 
-        /// <summary>Les feedbacks que ce player lance.</summary>
-        public Feedback[] Feedbacks =>
-            includeChildren ? GetComponentsInChildren<Feedback>() : GetComponents<Feedback>();
-
-        /// <summary>
-        /// Lance tous les feedbacks de l'objet en même temps.
-        /// </summary>
         public void Play()
         {
             if (!GlobalEnabled || !isActiveAndEnabled)
                 return;
 
-            foreach (Feedback feedback in Feedbacks)
-                feedback.Play();
+            foreach (Feedback feedback in feedbacks)
+                feedback?.Play(this);
 
             onPlay.Invoke();
         }
 
-        /// <summary>
-        /// Arrête tous les feedbacks et remet l'objet dans son état d'origine.
-        /// </summary>
         public void Stop()
         {
-            foreach (Feedback feedback in Feedbacks)
-                feedback.Stop();
+            foreach (Feedback feedback in feedbacks)
+                feedback?.Stop();
+        }
+
+        public T Get<T>() where T : Feedback => feedbacks.OfType<T>().FirstOrDefault();
+
+        public T Add<T>() where T : Feedback, new()
+        {
+            var feedback = new T();
+            feedbacks.Add(feedback);
+            return feedback;
+        }
+
+        void Update()
+        {
+            if (ClickedThisFrame(out Vector2 mousePosition) && Camera.main != null
+                && Physics.Raycast(Camera.main.ScreenPointToRay(mousePosition), out RaycastHit hit)
+                && hit.transform.IsChildOf(transform))
+                Play();
+        }
+
+        void OnDisable() => Stop();
+
+        // Nouvel Input System s'il est installé, sinon l'ancien.
+        static bool ClickedThisFrame(out Vector2 position)
+        {
+#if MLN_INPUT_SYSTEM && ENABLE_INPUT_SYSTEM
+            Mouse mouse = Mouse.current;
+            position = mouse != null ? mouse.position.ReadValue() : default;
+            return mouse != null && mouse.leftButton.wasPressedThisFrame;
+#else
+            position = Input.mousePosition;
+            return Input.GetMouseButtonDown(0);
+#endif
         }
     }
 }
