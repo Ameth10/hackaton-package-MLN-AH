@@ -28,7 +28,7 @@ MLN-AH Feedbacks propose trois familles d'effets :
 | **Matériaux** | Color Flash (flash de couleur puis retour) |
 | **VFX + son** | VFX + Sound (particules et son déclenchés ensemble) |
 
-On glisse un seul composant, le **Feedback Player**, sur l'objet : on **coche** les effets voulus dans l'Inspector, on les règle juste en dessous, et ils se lancent **au clic** sur l'objet. Ou on les lance en une ligne de code :
+On glisse un seul composant, le **Feedback Player**, sur l'objet : on **coche** les effets voulus dans l'Inspector, on les règle juste en dessous, et ils se lancent **au clic** sur l'objet (il lui faut un **Collider**). Ou on les lance en une ligne de code :
 
 ```csharp
 GetComponent<MLNFeedbacks.FeedbackPlayer>().Play();

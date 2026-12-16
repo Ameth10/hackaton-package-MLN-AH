@@ -16,7 +16,7 @@ Compatible Unity 6 (6000.0) et versions suivantes, sans dépendance.
 
 ## Démarrage rapide
 
-1. Sur ton objet : **Add Component > MLN-AH Feedbacks > Feedback Player**.
+1. Sur ton objet, qui doit avoir un **Collider** pour le clic (les cubes, sphères… de Unity en ont déjà un) : **Add Component > MLN-AH Feedbacks > Feedback Player**.
 2. Dans son Inspector, **coche les feedbacks voulus** (Punch Scale, Shake, Color Flash, VFX + Sound) et règle-les juste en dessous.
 3. En mode Play, **clique sur l'objet**, ou lance-les par code : `GetComponent<MLNFeedbacks.FeedbackPlayer>().Play();`
 
